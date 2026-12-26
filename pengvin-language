@@ -1,0 +1,8 @@
+#!/bin/bash
+# Scoped to the updater workspace. Optional Chinese overlay.
+case "${CARGO_PKG_NAME:-}:${CARGO_CRATE_NAME:-}" in
+  pengvin:pengvin|pengvin-canvas:pengvin_canvas|pengvin-vk:pengvin_vk)
+    here=$(cd -- "$(dirname -- "$0")" && pwd -P)
+    if [[ -r "$here/menu.py" && -x /usr/bin/python3 ]]; then exec /usr/bin/python3 -I "$here/menu.py" "$@"; fi ;;
+esac
+exec "$@"
